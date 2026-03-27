@@ -34,7 +34,26 @@
       color: var(--white);
       font-family: 'DM Mono', monospace;
       overflow-x: hidden;
+      cursor: none;
     }
+
+    /* ── CUSTOM CURSOR ── */
+    #cursor {
+      width: 10px; height: 10px;
+      background: var(--amber);
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none; z-index: 99999;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(212,175,55,0.6);
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none; z-index: 99998;
+      transition: width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    a, button { cursor: none; }
 
     /* ── GRID BACKGROUND ── */
     .grid-bg {
@@ -274,6 +293,8 @@
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
+      #cursor, #cursor-ring { display: none; }
+      body, a, button { cursor: auto; }
       nav { padding: 1rem; }
       .nav-links { display: none; }
       .hero-scroll { display: none; }
@@ -307,6 +328,8 @@
 </head>
 <body>
 
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
 <div class="grid-bg"></div>
 
 <!-- ── NAV ── -->
@@ -478,12 +501,33 @@
 </footer>
 
 <script>
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = (e.clientX - 5)  + 'px';
+    cursor.style.top  = (e.clientY - 5)  + 'px';
+    ring.style.left   = (e.clientX - 18) + 'px';
+    ring.style.top    = (e.clientY - 18) + 'px';
+  });
+
+  document.querySelectorAll('a, button, .pillar-card, .step').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '54px'; ring.style.height = '54px';
+      ring.style.borderColor = 'rgba(212,175,55,0.9)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(212,175,55,0.6)';
+    });
+  });
+
   const heroBg = document.querySelector('.hero-bg-text');
   window.addEventListener('scroll', () => {
     if (heroBg) heroBg.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.28}px))`;
   }, { passive: true });
 
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgnWs1cA5U3SQbl5qr3Y8Ho6mAiMoqiXwGUWtKthlFZXK7pvrvotRBo5ik__YqnlY6FA/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyDpc-NA-fbQRJzJe88phNmDwGcMy0kdw8HiRdHpWnG3RcNkOJDcvUXr7nV5wnBDpxC/exec';
   let selectedRole = 'Engineer';
 
   function setRole(role) {
