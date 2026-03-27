@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alix — Nigeria's Engineering Marketplace. Zero-inventory consignment platform connecting engineers with components, tools, and opportunities.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="Alix — Nigeria's Engineering Marketplace">
+  <meta property="og:description" content="The parts. The tools. The ecosystem. Join the waitlist.">
+  <meta property="og:url" content="https://alixbc.com.ng">
+  <title>Alix — Nigeria's Engineering Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0b;
+      --deep: #111114;
+      --panel: #18181c;
+      --border: #2a2a30;
+      --amber: #d4af37;
+      --amber-dim: #a8892a;
+      --white: #fbfbfb;
+      --muted: #6b6b72;
+      --text: #c8c4bc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+    .grid-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,0.07) 0%, transparent 70%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,11,0.88);
+      backdrop-filter: blur(14px);
+      animation: fadeDown 0.8s ease forwards;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 0.12em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--amber); color: var(--black);
+      padding: 0.6rem 1.4rem; border: none; cursor: pointer;
+      font-weight: 500; transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--white); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(12rem, 28vw, 26rem);
+      letter-spacing: -0.02em; color: transparent;
+      -webkit-text-stroke: 1px rgba(212,175,55,0.08);
+      white-space: nowrap; pointer-events: none; user-select: none;
+      animation: driftIn 1.6s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0;
+    }
+    @keyframes driftIn {
+      from { opacity: 0; transform: translate(-50%, -44%) scale(1.04); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .hero-badge::before { content: ''; width: 28px; height: 1px; background: var(--amber); }
+    .hero-headline {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      line-height: 0.95; letter-spacing: -0.03em; max-width: 820px;
+      animation: fadeUp 0.9s 0.55s ease both;
+    }
+    .hero-headline em { font-style: normal; color: var(--amber); position: relative; }
+    .hero-headline em::after {
+      content: ''; position: absolute; bottom: 4px; left: 0; right: 0;
+      height: 3px; background: var(--amber); opacity: 0.35;
+    }
+    .hero-sub {
+      margin-top: 1.8rem; font-size: 0.85rem; color: var(--text);
+      line-height: 1.85; max-width: 480px; letter-spacing: 0.01em;
+      animation: fadeUp 0.9s 0.7s ease both;
+    }
+    .hero-actions {
+      margin-top: 2.4rem; display: flex; align-items: center; gap: 1.5rem;
+      animation: fadeUp 0.9s 0.85s ease both;
+    }
+    .btn-primary {
+      font-family: 'DM Mono', monospace; font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--amber); color: var(--black);
+      padding: 1rem 2.4rem; border: none; cursor: pointer;
+      font-weight: 500; position: relative; overflow: hidden; transition: transform 0.2s;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.18); transform: translateX(-105%);
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      font-family: 'DM Mono', monospace; font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost .arrow { display: inline-block; transition: transform 0.2s; }
+    .btn-ghost:hover .arrow { transform: translateX(5px); }
+    .hero-scroll {
+      position: absolute; right: 3rem; bottom: 5rem;
+      writing-mode: vertical-rl; font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+      display: flex; align-items: center; gap: 1rem;
+      animation: fadeUp 1s 1.2s ease both;
+    }
+    .hero-scroll::before {
+      content: ''; width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, var(--amber));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      position: relative; z-index: 1; background: var(--amber);
+      overflow: hidden; height: 38px; display: flex; align-items: center;
+      border-top: 1px solid var(--amber-dim);
+    }
+    .ticker-track {
+      display: flex; gap: 4rem;
+      animation: ticker 26s linear infinite; white-space: nowrap;
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem;
+      letter-spacing: 0.15em; color: var(--black);
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .ticker-dot { width: 5px; height: 5px; background: var(--black); border-radius: 50%; opacity: 0.35; flex-shrink: 0; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--deep); display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-item {
+      padding: 2rem 3rem; border-right: 1px solid var(--border);
+      opacity: 0; animation: fadeUp 0.7s ease forwards;
+    }
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; border-right: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--amber); line-height: 1; letter-spacing: 0.04em; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 7rem 3rem; }
+    .section-tag {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--amber); }
+    .section-title {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.03em; line-height: 1.05; max-width: 640px;
+    }
+
+    /* ── PILLARS ── */
+    .pillars { background: var(--deep); border-top: 1px solid var(--border); }
+    .pillars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; gap: 2rem; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .pillar-card { background: var(--panel); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; cursor: pointer; }
+    .pillar-card:hover { background: #1e1e24; }
+    .pillar-card:hover .pillar-icon { color: var(--amber); }
+    .pillar-card:hover .pillar-line { width: 100%; }
+    .pillar-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(212,175,55,0.08); line-height: 1; margin-bottom: -0.5rem; }
+    .pillar-icon { font-size: 1.4rem; color: var(--muted); margin-bottom: 1.2rem; transition: color 0.3s; }
+    .pillar-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; margin-bottom: 0.8rem; }
+    .pillar-desc { font-size: 0.75rem; line-height: 1.85; color: var(--text); }
+    .pillar-line { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--amber); transition: width 0.4s ease; }
+
+    /* ── HOW ── */
+    .how { border-top: 1px solid var(--border); }
+    .steps { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .step { background: var(--black); padding: 3rem; display: flex; gap: 1.5rem; transition: background 0.3s; }
+    .step:hover { background: var(--deep); }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--amber); letter-spacing: 0.1em; white-space: nowrap; margin-top: 0.2rem; }
+    .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.8rem; letter-spacing: -0.01em; }
+    .step-text { font-size: 0.75rem; color: var(--text); line-height: 1.9; }
+
+    /* ── CTA ── */
+    .cta-section { border-top: 1px solid var(--border); background: var(--deep); text-align: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 1px; background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+    .cta-section::after { content: 'ALIX'; position: absolute; bottom: -3rem; left: 50%; transform: translateX(-50%); font-family: 'Bebas Neue', sans-serif; font-size: clamp(8rem, 18vw, 18rem); color: transparent; -webkit-text-stroke: 1px rgba(212,175,55,0.04); white-space: nowrap; pointer-events: none; }
+    .cta-eyebrow { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); margin-bottom: 1.5rem; }
+    .cta-headline { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 5vw, 4.5rem); letter-spacing: -0.03em; line-height: 1; max-width: 660px; margin: 0 auto 1.5rem; }
+    .cta-sub { font-size: 0.8rem; color: var(--text); max-width: 420px; margin: 0 auto 3rem; line-height: 1.9; }
+    .waitlist-form { display: flex; flex-direction: column; max-width: 440px; margin: 0 auto; position: relative; z-index: 1; border: 1px solid var(--border); }
+    .waitlist-field { background: var(--black); border: none; border-bottom: 1px solid var(--border); padding: 1rem 1.4rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--white); outline: none; width: 100%; }
+    .waitlist-field::placeholder { color: var(--muted); }
+    .waitlist-field:focus { background: #0f0f12; }
+    .role-toggle { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .role-btn { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--black); color: var(--muted); padding: 0.9rem 1rem; border: none; cursor: pointer; transition: all 0.2s; }
+    .role-btn:first-child { border-right: 1px solid var(--border); }
+    .role-btn.active { background: var(--amber); color: var(--black); font-weight: 500; }
+    .waitlist-submit { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--amber); color: var(--black); padding: 1.1rem; border: none; cursor: pointer; font-weight: 500; transition: background 0.2s; width: 100%; }
+    .waitlist-submit:hover { background: var(--white); }
+    .waitlist-submit:disabled { background: var(--muted); }
+    .trust-line { margin-top: 1.2rem; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--black); gap: 1rem; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.12em; color: var(--white); }
+    .footer-logo span { color: var(--amber); }
+    .footer-copy { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero-scroll { display: none; }
+      .hero-bg-text { display: none; }
+      .hero { padding: 6rem 1rem 3.5rem; min-height: 100vh; }
+      section { padding: 3rem 1rem; }
+      footer { padding: 1.5rem 1rem; flex-direction: column; text-align: center; }
+
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .stat-item { padding: 1.2rem 1rem; }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { grid-column: span 2; border-top: 1px solid var(--border); border-right: none; text-align: center; }
+
+      .pillars-header { flex-direction: column; }
+      .pillars-header > div:last-child { display: none; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar-card { padding: 1.8rem 1rem; }
+
+      .steps { grid-template-columns: 1fr; }
+      .step { padding: 1.8rem 1rem; }
+
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .btn-primary { text-align: center; padding: 1rem; }
+      .btn-ghost { justify-content: center; }
+
+      .cta-section { padding: 3rem 1rem; }
+      .cta-section::after { display: none; }
+      .waitlist-form { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">ALI<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pillars">Solutions</a></li>
+    <li><a href="#cta">Vendors</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Early Access</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="about">
+  <div class="hero-bg-text">ALIX</div>
+  <div class="hero-badge">Nigeria's Engineering Marketplace</div>
+  <h1 class="hero-headline">
+    The parts.<br>
+    The tools.<br>
+    The <em>ecosystem</em>.
+  </h1>
+  <p class="hero-sub">
+    Alix connects Nigerian engineers with the components, knowledge, and opportunities they actually need — without the friction, markups, or guesswork.
+  </p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Early Access →</button>
+    <button class="btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works <span class="arrow">→</span></button>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Zero-Inventory Model <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Consignment Marketplace <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Nigerian Engineering Ecosystem <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Vendors, Zero Upfront Cost <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Components · Tools · Knowledge <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Built for Engineers <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Zero-Inventory Model <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Consignment Marketplace <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Nigerian Engineering Ecosystem <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Vendors, Zero Upfront Cost <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Components · Tools · Knowledge <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Built for Engineers <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">₦0</div>
+    <div class="stat-label">Upfront cost for vendors</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Content pillars</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Ecosystem. One platform.</div>
+  </div>
+</div>
+
+<!-- ── PILLARS ── -->
+<section class="pillars" id="pillars">
+  <div class="pillars-header">
+    <div>
+      <div class="section-tag">Solutions</div>
+      <h2 class="section-title">Four pillars.<br>One platform.</h2>
+    </div>
+    <div style="font-size:0.75rem; color:var(--muted); max-width:280px; line-height:1.8; text-align:right;">
+      Every feature on Alix exists to solve a real problem Nigerian engineers face every day.
+    </div>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">01</div>
+      <div class="pillar-icon">⚡</div>
+      <div class="pillar-title">Solve</div>
+      <p class="pillar-desc">Direct access to components, parts, and tools — sourced locally, delivered reliably. No more dead ends and unverified listings.</p>
+      <div class="pillar-line"></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">02</div>
+      <div class="pillar-icon">◈</div>
+      <div class="pillar-title">Educate</div>
+      <p class="pillar-desc">Tutorials, teardowns, and technical guides built for Nigerian engineers — not American hobbyists.</p>
+      <div class="pillar-line"></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">03</div>
+      <div class="pillar-icon">◉</div>
+      <div class="pillar-title">Opportunity</div>
+      <p class="pillar-desc">Grants, competitions, internships, and industry connections — curated and surfaced where engineers already are.</p>
+      <div class="pillar-line"></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">04</div>
+      <div class="pillar-icon">⬡</div>
+      <div class="pillar-title">Build in Public</div>
+      <p class="pillar-desc">Watch Alix grow in real time. The ecosystem documents itself — radical transparency as a growth engine.</p>
+      <div class="pillar-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="how">
+  <div class="section-tag">Process</div>
+  <h2 class="section-title">Zero friction.<br>Zero inventory.<br>Zero excuses.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01 —</div>
+      <div>
+        <div class="step-title">Vendors list. Risk-free.</div>
+        <p class="step-text">No upfront stock purchase required. Vendors list existing inventory on consignment — Alix handles discovery, trust, and transaction infrastructure.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02 —</div>
+      <div>
+        <div class="step-title">Engineers find what they need.</div>
+        <p class="step-text">Search by project type, component spec, or budget. Alix surfaces the right parts from verified Nigerian suppliers — no import delays, no customs anxiety.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03 —</div>
+      <div>
+        <div class="step-title">Community grows around trust.</div>
+        <p class="step-text">Every transaction builds a review layer. Every review builds ecosystem credibility. The more engineers use Alix, the better Alix gets for engineers.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04 —</div>
+      <div>
+        <div class="step-title">Content compounds the flywheel.</div>
+        <p class="step-text">SEO-optimized tutorials, founder thought leadership, and newsletter drops drive organic engineers into the marketplace — content as distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="cta">
+  <div class="cta-eyebrow">Join the Movement</div>
+  <h2 class="cta-headline">Built for engineers, by engineers.</h2>
+  <p class="cta-sub">Be among the first engineers and vendors to access Alix when it launches. No spam — just updates that matter.</p>
+  <div class="waitlist-form" id="waitlistForm">
+    <input type="text" class="waitlist-field" id="firstName" placeholder="First name" autocomplete="off">
+    <input type="email" class="waitlist-field" id="emailInput" placeholder="Email address" autocomplete="off">
+    <div class="role-toggle">
+      <button class="role-btn active" id="roleEngineer" onclick="setRole('Engineer')">Engineer</button>
+      <button class="role-btn" id="roleVendor" onclick="setRole('Vendor')">Vendor</button>
+    </div>
+    <button class="waitlist-submit" id="submitBtn" onclick="handleSignup()">Join the Waitlist →</button>
+  </div>
+  <div class="trust-line" id="trustLine">No spam &nbsp;·&nbsp; Unsubscribe anytime &nbsp;·&nbsp; Built in Nigeria</div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">ALI<span>X</span></div>
+  <div class="footer-copy">© 2026 Alix · Nigeria's Engineering Marketplace</div>
+  <div style="font-size:0.65rem; color:var(--muted); letter-spacing:0.1em;">Built with purpose.</div>
+</footer>
+
+<script>
+  const heroBg = document.querySelector('.hero-bg-text');
+  window.addEventListener('scroll', () => {
+    if (heroBg) heroBg.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.28}px))`;
+  }, { passive: true });
+
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgnWs1cA5U3SQbl5qr3Y8Ho6mAiMoqiXwGUWtKthlFZXK7pvrvotRBo5ik__YqnlY6FA/exec';
+  let selectedRole = 'Engineer';
+
+  function setRole(role) {
+    selectedRole = role;
+    document.getElementById('roleEngineer').classList.toggle('active', role === 'Engineer');
+    document.getElementById('roleVendor').classList.toggle('active', role === 'Vendor');
+  }
+
+  function handleSignup() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email     = document.getElementById('emailInput').value.trim();
+    const btn       = document.getElementById('submitBtn');
+    const trust     = document.getElementById('trustLine');
+
+    if (!firstName) {
+      document.getElementById('firstName').style.outline = '1px solid #e05555';
+      document.getElementById('firstName').focus();
+      setTimeout(() => document.getElementById('firstName').style.outline = '', 1200);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('emailInput').style.outline = '1px solid #e05555';
+      document.getElementById('emailInput').focus();
+      setTimeout(() => document.getElementById('emailInput').style.outline = '', 1200);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ firstName, email, role: selectedRole })
+    })
+    .then(() => {
+      document.getElementById('waitlistForm').innerHTML = `
+        <div style="padding:2.5rem 2rem; text-align:center;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:3rem; color:#d4af37; letter-spacing:0.1em;">You're in.</div>
+          <div style="font-size:0.75rem; color:#c8c4bc; margin-top:0.8rem; line-height:1.8;">
+            Welcome to the Alix waitlist, ${firstName}.<br>We'll reach out when we're ready for you.
+          </div>
+        </div>`;
+      trust.textContent = 'Submission received · Built in Nigeria';
+      trust.style.color = '#d4af37';
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = 'Try Again →';
+      trust.textContent = 'Something went wrong. Please try again.';
+      trust.style.color = '#e05555';
+    });
+  }
+
+  document.getElementById('emailInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleSignup();
+  });
+</script>
+
+</body>
+</html>
